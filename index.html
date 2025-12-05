@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Changer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      transition: background-color 0.5s;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello, world!</h1>
+
+  <button onclick="changeColor('lightblue')">Click me!</button>
+  <button onclick="changeColor('orchid')">dog</button>
+  <button onclick="changeColor('coral')">flower</button>
+  <button onclick="changeColor('hotpink')">bread</button>
+  <button onclick="changeColor('plum')">fruit</button>
+  <button onclick="togglePlay()">stop</button>
+
+  <script>
+    let isPlaying = false;
+    let colors = ['lightblue', 'orchid', 'coral', 'hotpink', 'plum'];
+    let interval;
+
+    function changeColor(color) {
+      document.body.style.backgroundColor = color;
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        clearInterval(interval);
+      } else {
+        let i = 0;
+        interval = setInterval(() => {
+          document.body.style.backgroundColor = colors[i];
+          i = (i + 1) % colors.length;
+        }, 1000);
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+</body>
+</html>
